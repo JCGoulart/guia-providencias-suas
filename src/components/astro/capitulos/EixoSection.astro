@@ -1,0 +1,193 @@
+---
+// Componente reutilizável para cada Eixo do Plano de Providências
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+import ProcessStepper from '@/components/astro/content/ProcessStepper.astro'
+import type { Step } from '@/components/astro/content/ProcessStepper.astro'
+
+export interface Props {
+  eixoId: string
+  eixoNumber: number
+  eixoTitle: string
+  eixoSubtitle?: string
+  accent: 'blue' | 'green' | 'cyan' | 'pink'
+  fragilidadesExemplo: Array<{ fragilidade: string; unidade: string }>
+  metaExemplo: string
+  acaoExemplo: string
+  unidadesExemplo: string
+  orientacoesGerais?: string
+  unidadeColumnLabel?: string
+}
+
+const {
+  eixoId, eixoNumber, eixoTitle, eixoSubtitle,
+  accent, fragilidadesExemplo, metaExemplo, acaoExemplo, unidadesExemplo, orientacoesGerais, unidadeColumnLabel
+} = Astro.props
+
+const accentColors: Record<string, { bg: string; border: string; text: string; light: string; badge: string }> = {
+  blue:   { bg: 'bg-institucional-blue', border: 'border-institucional-blue', text: 'text-institucional-blue', light: 'bg-institucional-lightBlue', badge: 'bg-institucional-blue' },
+  green:  { bg: 'bg-institucional-green', border: 'border-institucional-green', text: 'text-institucional-green', light: 'bg-institucional-lightGreen', badge: 'bg-institucional-green' },
+  cyan:   { bg: 'bg-cyan-500', border: 'border-cyan-500', text: 'text-cyan-600', light: 'bg-cyan-50', badge: 'bg-cyan-500' },
+  pink:   { bg: 'bg-pink-500', border: 'border-pink-500', text: 'text-pink-600', light: 'bg-pink-50', badge: 'bg-pink-500' },
+}
+
+const c = accentColors[accent]
+
+const identificacaoSteps: Step[] = [
+  { number: 1, title: 'Analisar a Devolutiva Técnica', description: 'Leia atentamente as fragilidades apontadas para este eixo na devolutiva técnica estadual (Questionário v1). Identifique cada ponto que precisa ser endereçado.', accent: 'blue' },
+  { number: 2, title: 'Listar as Fragilidades', description: 'Transcreva cada fragilidade identificada na tabela "Fragilidades identificadas", associando a unidade socioassistencial correspondente.', accent: 'blue' },
+  { number: 3, title: 'Incluir Linhas Conforme Necessário', description: 'Adicione quantas linhas forem necessárias para contemplar todas as fragilidades apontadas. Não agrupe fragilidades distintas em uma mesma linha.', accent: 'slate' },
+]
+
+const planejamentoSteps: Step[] = [
+  { number: 1, title: 'Definir a Meta', description: 'Estabeleça um resultado específico e verificável. A meta deve responder: o que será alcançado? Em quanto tempo? Como será medido?', accent: 'green' },
+  { number: 2, title: 'Descrever a Ação Principal', description: 'Redija uma ação objetiva, iniciada por verbo no infinitivo. Exemplo: "Contratar", "Adquirir", "Capacitar", "Implantar". Seja específico sobre o que será feito.', accent: 'green' },
+  { number: 3, title: 'Identificar as Unidades Envolvidas', description: 'Liste os setores/unidades responsáveis pela execução da ação. Isso garante que a responsabilidade esteja claramente atribuída.', accent: 'slate' },
+]
+
+const cronogramaSteps: Step[] = [
+  { number: 1, title: 'Preencher o Ano de 2026', description: 'Descreva as ações previstas para o primeiro ano de execução. Seja realista: considere prazos de licitação, contratação e processos administrativos.', accent: 'blue' },
+  { number: 2, title: 'Preencher o Ano de 2027', description: 'Descreva as ações previstas para o segundo ano. Lembre-se de que ações dependentes de outras devem ser sequenciadas adequadamente.', accent: 'green' },
+  { number: 3, title: 'Revisar a Coerência Temporal', description: 'Verifique se o cronograma é viável: as ações de 2026 criam as condições para as de 2027? Há sobreposição desnecessária? Os prazos são realistas?', accent: 'slate' },
+]
+---
+
+<div class="space-y-8">
+  <!-- Cabeçalho do Eixo -->
+  <section id={eixoId} class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+    <SectionHeader
+      number={`Eixo ${eixoNumber}`}
+      title={eixoTitle}
+      subtitle={eixoSubtitle}
+      accent={accent === 'cyan' ? 'cyan' : accent === 'pink' ? 'pink' : accent === 'green' ? 'green' : 'blue'}
+    />
+
+    {orientacoesGerais && (
+      <div class="prose max-w-none text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
+        <p>{orientacoesGerais}</p>
+      </div>
+    )}
+
+    <!-- A. Identificação da Providência Necessária -->
+    <div class="mb-10">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+        <span class={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${c.bg} text-white text-sm font-bold`}>A</span>
+        Identificação da Providência Necessária
+      </h3>
+
+      <ProcessStepper steps={identificacaoSteps} />
+
+      <!-- Tabela de Exemplo -->
+      <div class="mt-6">
+        <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Modelo da Tabela — Preenchimento:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-700">
+                <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300">Fragilidades identificadas</th>
+                <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300">{unidadeColumnLabel ?? 'Unidade(s)'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              {fragilidadesExemplo.map((f) => (
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                  <td class="p-3 text-slate-600 dark:text-slate-400">{f.fragilidade}</td>
+                  <td class="p-3 text-slate-600 dark:text-slate-400">{f.unidade}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <AlertBox variant="warning" title="Atenção">
+        <p class="text-sm">Inclua <strong>todas</strong> as fragilidades apontadas na devolutiva, mesmo aquelas que o município considere já superadas. Para estas, a providência será "manter" ou "evidenciar a conformidade".</p>
+      </AlertBox>
+
+      <p class="text-xs text-slate-400 mt-2 ml-1">Obs.: incluir linhas de acordo com o número de fragilidades identificadas.</p>
+    </div>
+  </section>
+
+  <!-- B. Planejamento da Providência -->
+  <section id={`${eixoId}-planejamento`} class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none">
+    <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${c.bg} text-white text-sm font-bold`}>B</span>
+      Planejamento da Providência
+    </h3>
+
+    <ProcessStepper steps={planejamentoSteps} />
+
+    <!-- Tabela de Exemplo -->
+    <div class="mt-6">
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Modelo da Tabela — Exemplo de Preenchimento:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-700">
+              <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300 w-1/4">Campo</th>
+              <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Meta</td>
+              <td class="p-3 text-slate-600 dark:text-slate-400 italic">{metaExemplo}</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Ação principal</td>
+              <td class="p-3 text-slate-600 dark:text-slate-400 italic">{acaoExemplo}</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Unidades</td>
+              <td class="p-3 text-slate-600 dark:text-slate-400 italic">{unidadesExemplo}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <AlertBox variant="info" title="Dica de Redação">
+      <p class="text-sm">Use verbos no infinitivo para as ações: <strong>adquirir, contratar, capacitar, implantar, reformar, elaborar, instituir</strong>. Evite termos vagos como "melhorar", "fortalecer" ou "aprimorar" sem especificar como.</p>
+    </AlertBox>
+
+    <p class="text-xs text-slate-400 mt-2 ml-1">Obs.: incluir linhas de acordo com o número de ações planejadas para o eixo.</p>
+  </section>
+
+  <!-- C. Cronograma de Execução -->
+  <section id={`${eixoId}-cronograma`} class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none">
+    <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${c.bg} text-white text-sm font-bold`}>C</span>
+      Cronograma de Execução
+    </h3>
+
+    <ProcessStepper steps={cronogramaSteps} />
+
+    <!-- Tabela de Cronograma -->
+    <div class="mt-6">
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Modelo da Tabela — Cronograma:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-700">
+              <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300">Ano de execução</th>
+              <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300 bg-blue-50 dark:bg-blue-900/20">2026</th>
+              <th class="text-left p-3 font-semibold text-slate-700 dark:text-slate-300 bg-green-50 dark:bg-green-900/20">2027</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+              <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Ação prevista</td>
+              <td class="p-3 text-slate-600 dark:text-slate-400 bg-blue-50/50 dark:bg-blue-900/10">[Descrever ações do 1º ano]</td>
+              <td class="p-3 text-slate-600 dark:text-slate-400 bg-green-50/50 dark:bg-green-900/10">[Descrever ações do 2º ano]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400 mt-2 ml-1">Obs.: incluir linhas de acordo com o número de ações planejadas para o eixo.</p>
+    </div>
+
+    <AlertBox variant="info" title="Dica de Planejamento">
+      <p class="text-sm">Distribua as ações de forma realista. Ações que dependem de orçamento (licitações, contratações) devem ser alocadas no primeiro semestre de 2026 para terem execução no segundo semestre. Considere o calendário eleitoral e as restrições da Lei de Responsabilidade Fiscal.</p>
+    </AlertBox>
+  </section>
+</div>

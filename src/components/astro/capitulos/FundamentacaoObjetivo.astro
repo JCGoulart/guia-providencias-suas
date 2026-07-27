@@ -1,0 +1,81 @@
+---
+// Seção 2 — Fundamentação e Objetivo
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+---
+
+<section id="fundamentacao-objetivo" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader number="2" title="Fundamentação e Objetivo" accent="green" subtitle="Base legal e finalidade do Plano de Providências" />
+
+  <div class="prose max-w-none text-slate-600 dark:text-slate-400 space-y-4 text-sm leading-relaxed mb-8">
+    <p>O Plano Municipal de Providências está fundamentado em um conjunto de normas que estruturam o Sistema Único de Assistência Social e estabelecem as responsabilidades dos entes federados. Esta seção do Plano deve declarar a base legal e o objetivo geral das providências.</p>
+  </div>
+
+  <!-- Fundamentação Legal -->
+  <div class="mb-10">
+    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-institucional-blue text-white text-sm font-bold">⚖</span>
+      Fundamentação Legal
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100/40 dark:from-blue-950/40 dark:to-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-institucional-blue uppercase tracking-wider">Lei Federal</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">Lei nº 8.742/1993 — LOAS</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lei Orgânica da Assistência Social. Estabelece os princípios e diretrizes da política de assistência social no Brasil.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-green-50 to-green-100/40 dark:from-green-950/40 dark:to-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-institucional-green uppercase tracking-wider">Resolução CIT</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">Resolução CIT nº 06/2008</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Estabelece parâmetros para a organização dos serviços socioassistenciais.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-cyan-50 to-cyan-100/40 dark:from-cyan-950/40 dark:to-cyan-900/20 border border-cyan-200 dark:border-cyan-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-cyan-600 uppercase tracking-wider">Norma Operacional</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">NOB-SUAS/2012</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Norma Operacional Básica do SUAS. Define a gestão do Sistema Único de Assistência Social.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-amber-50 to-amber-100/40 dark:from-amber-950/40 dark:to-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Lei Estadual</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">Lei Estadual nº 7.966/2018</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dispõe sobre o SUAS no Estado do Rio de Janeiro.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100/40 dark:from-purple-950/40 dark:to-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Resolução SEDSODH</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">Resolução SEDSODH nº 957/2025</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Estabelece parâmetros estaduais para o Plano de Providências.</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-pink-50 to-pink-100/40 dark:from-pink-950/40 dark:to-pink-900/20 border border-pink-200 dark:border-pink-800 rounded-xl p-4">
+        <span class="text-xs font-bold text-pink-600 uppercase tracking-wider">Deliberação CIB-RJ</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 font-semibold">Deliberação CIB-RJ nº 115/2026</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Aprova o fluxo de elaboração, aprovação e envio do Plano Municipal de Providências.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Objetivo Geral -->
+  <div class="mb-6">
+    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-institucional-green text-white text-sm font-bold">🎯</span>
+      Objetivo Geral
+    </h3>
+
+    <div class="bg-gradient-to-br from-green-50 to-green-100/60 dark:from-green-950/40 dark:to-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-6">
+      <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
+        "Estabelecer ações, responsabilidades, recursos, indicadores, evidências e prazos para superar as fragilidades identificadas na devolutiva técnica estadual, contribuindo para a qualificação da rede socioassistencial municipal e para o aprimoramento das ofertas avaliadas no Questionário v1."
+      </p>
+    </div>
+  </div>
+
+  <AlertBox variant="info" title="Como preencher">
+    <p class="text-sm">A seção de Fundamentação do Plano já traz o texto-base das normas aplicáveis. O município deve apenas conferir se há outras normas municipais ou estaduais que deseje acrescentar. O <strong>Objetivo Geral</strong> está pré-definido, bastando revisar se reflete adequadamente o escopo das providências do seu município.</p>
+  </AlertBox>
+
+  <AlertBox variant="warning" title="Importante">
+    <p class="text-sm">Os <strong>parâmetros específicos indicados na devolutiva técnica estadual</strong> devem ser a principal referência para orientar quais fragilidades serão priorizadas em cada eixo. Leia atentamente a devolutiva antes de iniciar o preenchimento dos eixos.</p>
+  </AlertBox>
+</section>

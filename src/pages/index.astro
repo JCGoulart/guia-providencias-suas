@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Sidebar from '@/components/astro/layout/Sidebar.astro'
+import ScrollToTop from '@/components/react/layout/ScrollToTop'
+import { WelcomeModal } from '@/components/react/layout/WelcomeModal'
+
+import Capa from '@/components/astro/capitulos/Capa.astro'
+import Expediente from '@/components/astro/capitulos/Expediente.astro'
+import Sumario from '@/components/astro/capitulos/Sumario.astro'
+import Apresentacao from '@/components/astro/capitulos/Apresentacao.astro'
+import IdentificacaoGovernanca from '@/components/astro/capitulos/IdentificacaoGovernanca.astro'
+import FundamentacaoObjetivo from '@/components/astro/capitulos/FundamentacaoObjetivo.astro'
+import EixoSection from '@/components/astro/capitulos/EixoSection.astro'
+import AprovacaoCMAS from '@/components/astro/capitulos/AprovacaoCMAS.astro'
+import EnvioAnexos from '@/components/astro/capitulos/EnvioAnexos.astro'
+import Assinaturas from '@/components/astro/capitulos/Assinaturas.astro'
+import ChecklistProvidencias from '@/components/astro/capitulos/ChecklistProvidencias.astro'
+import BaseNormativa from '@/components/astro/capitulos/BaseNormativa.astro'
+import DuvidasRecorrentes from '@/components/astro/capitulos/DuvidasRecorrentes.astro'
+import CronogramaVisual from '@/components/astro/capitulos/CronogramaVisual.astro'
+import ContraCapa from '@/components/astro/capitulos/ContraCapa.astro'
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+
+
+// Eixo configurations with example data from the .docx template
+const eixosConfig = [
+  {
+    eixoId: 'estrutura-fisica',
+    eixoNumber: 1,
+    eixoTitle: 'Estrutura Física',
+    eixoSubtitle: 'Providências relacionadas à infraestrutura das unidades socioassistenciais',
+    accent: 'blue' as const,
+    orientacoesGerais: 'A estrutura física das unidades socioassistenciais é um dos fatores que impactam diretamente a qualidade do atendimento. As fragilidades neste eixo incluem inadequações de acessibilidade, salas de atendimento individual e coletivo, equipamentos, mobiliário e condições de segurança.',
+    fragilidadesExemplo: [
+      { fragilidade: 'Ausência de rampa de acesso para PCD na entrada do CRAS Central', unidade: 'CRAS Central' },
+      { fragilidade: 'Sala de atendimento individual sem privacidade acústica', unidade: 'CRAS Vila Nova' },
+      { fragilidade: 'Computadores obsoletos sem capacidade para o Prontuário Eletrônico', unidade: 'Todas as unidades' },
+    ],
+    metaExemplo: 'Adequar 100% das unidades socioassistenciais aos parâmetros de acessibilidade e infraestrutura até dezembro de 2027.',
+    acaoExemplo: 'Elaborar projeto executivo de adequação física e adquirir equipamentos de informática para as unidades com fragilidades identificadas.',
+    unidadesExemplo: 'Órgão Gestor, Setor de Compras/Licitação, CRAS e CREAS',
+  },
+  {
+    eixoId: 'recursos-humanos',
+    eixoNumber: 2,
+    eixoTitle: 'Recursos Humanos',
+    eixoSubtitle: 'Providências quanto à composição, capacitação e condições de trabalho das equipes',
+    accent: 'green' as const,
+    orientacoesGerais: 'As equipes de referência do SUAS devem observar a composição prevista na NOB-RH/SUAS. As fragilidades neste eixo incluem ausência de profissionais, acúmulo de funções, falta de capacitação e ausência de processos seletivos adequados.',
+    fragilidadesExemplo: [
+      { fragilidade: 'Equipe do CRAS sem assistente social em número suficiente (NOB-RH/SUAS)', unidade: 'CRAS Central' },
+      { fragilidade: 'Ausência de capacitação continuada para os profissionais do PAIF', unidade: 'Todos os CRAS' },
+      { fragilidade: 'Coordenador do CREAS acumulando funções de técnico de referência', unidade: 'CREAS' },
+    ],
+    metaExemplo: 'Recompor as equipes de referência conforme a NOB-RH/SUAS e implantar plano de capacitação continuada até junho de 2027.',
+    acaoExemplo: 'Realizar concurso público para provimento de cargos de assistente social e psicólogo, e contratar instituição para execução do plano de capacitação.',
+    unidadesExemplo: 'Órgão Gestor, Setor de RH, Setor de Compras/Licitação',
+  },
+  {
+    eixoId: 'gestao-municipal',
+    eixoNumber: 3,
+    eixoTitle: 'Gestão Municipal',
+    eixoSubtitle: 'Providências referentes aos instrumentos de gestão do SUAS',
+    accent: 'cyan' as const,
+    orientacoesGerais: 'A gestão municipal do SUAS envolve instrumentos como o Plano Municipal de Assistência Social, o diagnóstico socioterritorial, o plano de monitoramento e a relação com o CMAS. As fragilidades neste eixo incluem ausência ou desatualização desses instrumentos.',
+    fragilidadesExemplo: [
+      { fragilidade: 'Plano Municipal de Assistência Social desatualizado (última versão: 2020)', unidade: 'Órgão Gestor' },
+      { fragilidade: 'Diagnóstico socioterritorial ausente', unidade: 'Vigilância Socioassistencial' },
+      { fragilidade: 'CMAS sem regimento interno atualizado', unidade: 'CMAS' },
+    ],
+    metaExemplo: 'Atualizar o Plano Municipal de Assistência Social, elaborar o diagnóstico socioterritorial e atualizar o regimento interno do CMAS até dezembro de 2026.',
+    acaoExemplo: 'Contratar consultoria especializada para elaboração do diagnóstico socioterritorial e constituir grupo de trabalho para revisão do Plano Municipal.',
+    unidadesExemplo: 'Órgão Gestor, Vigilância Socioassistencial, CMAS',
+    unidadeColumnLabel: 'Setor',
+  },
+  {
+    eixoId: 'servicos',
+    eixoNumber: 4,
+    eixoTitle: 'Serviços',
+    eixoSubtitle: 'Providências sobre a oferta dos serviços socioassistenciais',
+    accent: 'pink' as const,
+    orientacoesGerais: 'A oferta dos serviços socioassistenciais deve observar a Tipificação Nacional e as normativas estaduais. As fragilidades neste eixo incluem cobertura insuficiente, ausência de metodologia padronizada e deficiências no registro e acompanhamento.',
+    fragilidadesExemplo: [
+      { fragilidade: 'Cobertura do PAIF abaixo de 60% das famílias referenciadas', unidade: 'CRAS Vila Nova' },
+      { fragilidade: 'Ausência de metodologia padronizada para o PAEFI', unidade: 'CREAS' },
+      { fragilidade: 'Registros de atendimento no Prontuário Eletrônico incompletos em mais de 30% dos casos', unidade: 'Todos os CRAS' },
+    ],
+    metaExemplo: 'Ampliar a cobertura do PAIF para 80% das famílias referenciadas e padronizar a metodologia do PAEFI até junho de 2027.',
+    acaoExemplo: 'Realocar equipes volantes para ampliar cobertura do PAIF e elaborar manual de metodologia do PAEFI em parceria com a Vigilância Socioassistencial.',
+    unidadesExemplo: 'CRAS, CREAS, Vigilância Socioassistencial, Órgão Gestor',
+  },
+]
+---
+
+<BaseLayout>
+  <Sidebar />
+  <ScrollToTop client:idle />
+  <WelcomeModal client:load />
+
+  <div id="main-content" data-pagefind-body class="max-w-4xl mx-auto my-8 px-4 md:px-8 space-y-4 md:space-y-6">
+    <!-- Capa e Seções Introdutórias -->
+    <Capa />
+    <Expediente />
+    <Sumario />
+    <Apresentacao />
+
+    <!-- Seção 1: Identificação e Governança -->
+    <IdentificacaoGovernanca />
+
+    <!-- Seção 2: Fundamentação e Objetivo -->
+    <FundamentacaoObjetivo />
+
+    <!-- Seção 3: Providências por Eixo -->
+    <section id="providencias-por-eixo" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+      <SectionHeader number="3" title="Providências por Eixo" accent="slate" subtitle="Ações organizadas nos quatro eixos temáticos do Plano de Providências" />
+      <div class="prose max-w-none text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+        <p>As providências estão organizadas em quatro eixos temáticos, conforme a estrutura da devolutiva técnica estadual. Para cada eixo, o município deve identificar as fragilidades apontadas, planejar as ações de superação e definir o cronograma de execução.</p>
+      </div>
+    </section>
+
+    {
+      eixosConfig.map((cfg) => (
+        <EixoSection
+          eixoId={cfg.eixoId}
+          eixoNumber={cfg.eixoNumber}
+          eixoTitle={cfg.eixoTitle}
+          eixoSubtitle={cfg.eixoSubtitle}
+          accent={cfg.accent}
+          fragilidadesExemplo={cfg.fragilidadesExemplo}
+          metaExemplo={cfg.metaExemplo}
+          acaoExemplo={cfg.acaoExemplo}
+          unidadesExemplo={cfg.unidadesExemplo}
+          orientacoesGerais={cfg.orientacoesGerais}
+          unidadeColumnLabel={cfg.unidadeColumnLabel}
+        />
+      ))
+    }
+
+    <!-- Seção 4: Aprovação e Acompanhamento pelo CMAS -->
+    <AprovacaoCMAS />
+
+    <!-- Seção 5: Envio e Anexos -->
+    <EnvioAnexos />
+
+    <!-- Seção 6: Assinaturas -->
+    <Assinaturas />
+
+    <!-- Anexos e Materiais de Apoio -->
+    <ChecklistProvidencias />
+    <BaseNormativa />
+    <DuvidasRecorrentes />
+    <CronogramaVisual />
+
+    <!-- Contra-Capa -->
+    <ContraCapa />
+  </div>
+</BaseLayout>

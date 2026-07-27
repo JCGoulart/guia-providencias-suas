@@ -1,0 +1,67 @@
+---
+// Seção 1 — Identificação e Governança
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+---
+
+<section id="identificacao-governanca" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader number="1" title="Identificação e Governança" accent="blue" subtitle="Dados institucionais do município e responsáveis pelo Plano" />
+
+  <div class="prose max-w-none text-slate-600 dark:text-slate-400 space-y-4 text-sm leading-relaxed mb-8">
+    <p>Esta seção identifica o município, o órgão gestor da Assistência Social e os responsáveis pela elaboração do Plano de Providências. Os dados aqui registrados serão utilizados para referência em todo o processo de acompanhamento.</p>
+  </div>
+
+  <!-- Tabela de Identificação -->
+  <div class="overflow-x-auto mb-8">
+    <table class="w-full text-sm border-collapse">
+      <thead>
+        <tr class="bg-institucional-blue text-white">
+          <th class="text-left p-3 font-semibold rounded-tl-lg w-1/3">Campo</th>
+          <th class="text-left p-3 font-semibold rounded-tr-lg">Preenchimento</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Município</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Nome completo do município conforme registro IBGE</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Órgão gestor da Assistência Social</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Nome da secretaria ou departamento responsável pela política de Assistência Social no município</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Gestor(a) municipal</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Nome completo, cargo, e-mail e telefone institucional do(a) gestor(a) municipal de Assistência Social</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Responsável técnico pelo Plano</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Nome, cargo/função, e-mail e telefone institucional do profissional que coordenará a elaboração do Plano</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Áreas municipais envolvidas</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Setores/unidades que participarão da execução das providências (ex.: CRAS, CREAS, CadÚnico, Vigilância, etc.)</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Processo SEI de referência</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Número do processo SEI estadual no qual a devolutiva técnica foi encaminhada ao município</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300">Período de execução</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400">Data de início e término previstos para a execução do Plano (formato dd/mm/aaaa)</td>
+        </tr>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+          <td class="p-3 font-semibold text-slate-700 dark:text-slate-300 rounded-bl-lg">Data de elaboração</td>
+          <td class="p-3 text-slate-600 dark:text-slate-400 rounded-br-lg">Data em que o Plano está sendo finalizado (formato dd/mm/aaaa)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <AlertBox variant="info" title="Dica">
+    O <strong>responsável técnico pelo Plano</strong> deve ser um profissional com conhecimento da rede socioassistencial municipal, preferencialmente da equipe de Vigilância Socioassistencial ou da gestão do SUAS. É importante que essa pessoa tenha disponibilidade para coordenar o preenchimento e articular com as demais áreas.
+  </AlertBox>
+
+  <AlertBox variant="warning" title="Atenção">
+    O <strong>processo SEI de referência</strong> é o número que consta no ofício ou e-mail de encaminhamento da devolutiva técnica. Sem esse número, o Plano não poderá ser juntado ao processo correto. Em caso de dúvida, contate a SUBGSUAS/SEDSODH.
+  </AlertBox>
+</section>

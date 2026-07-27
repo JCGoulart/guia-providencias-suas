@@ -1,0 +1,65 @@
+---
+// Base Normativa do Plano de Providências
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+---
+
+<section id="base-normativa" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader title="Base Normativa" accent="blue" subtitle="Referências legais que fundamentam o Plano de Providências" />
+
+  <div class="space-y-4">
+    {[
+      {
+        norma: 'Lei Federal nº 8.742/1993',
+        titulo: 'Lei Orgânica da Assistência Social — LOAS',
+        descricao: 'Dispõe sobre a organização da Assistência Social e dá outras providências. Estabelece os princípios, diretrizes e a estrutura do SUAS.',
+      },
+      {
+        norma: 'Resolução CIT nº 06/2008',
+        titulo: 'Parâmetros para os Serviços Socioassistenciais',
+        descricao: 'Estabelece parâmetros para a organização e oferta dos serviços socioassistenciais no âmbito do SUAS.',
+      },
+      {
+        norma: 'NOB-SUAS/2012',
+        titulo: 'Norma Operacional Básica do SUAS',
+        descricao: 'Define a gestão do SUAS, as responsabilidades dos entes federados, os níveis de gestão e os instrumentos de planejamento e monitoramento.',
+      },
+      {
+        norma: 'Lei Estadual nº 7.966/2018',
+        titulo: 'Lei do SUAS no Estado do Rio de Janeiro',
+        descricao: 'Dispõe sobre o Sistema Único de Assistência Social no âmbito do Estado do Rio de Janeiro.',
+      },
+      {
+        norma: 'Resolução SEDSODH nº 957/2025',
+        titulo: 'Parâmetros Estaduais para o Plano de Providências',
+        descricao: 'Estabelece parâmetros e procedimentos para elaboração do Plano Municipal de Providências no Estado do Rio de Janeiro.',
+      },
+      {
+        norma: 'Deliberação CIB-RJ nº 115/2026',
+        titulo: 'Fluxo do Plano de Providências',
+        descricao: 'Aprova o fluxo de elaboração, aprovação pelo CMAS e envio do Plano Municipal de Providências à SUBGSUAS/SEDSODH.',
+      },
+      {
+        norma: 'LGPD — Lei nº 13.709/2018',
+        titulo: 'Lei Geral de Proteção de Dados',
+        descricao: 'Aplicável ao tratamento de dados pessoais eventualmente constantes nas evidências anexadas ao Plano de Providências.',
+      },
+    ].map((item) => (
+      <div class="flex items-start gap-4 p-4 bg-gradient-to-br from-blue-50 to-blue-100/40 dark:from-blue-950/40 dark:to-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-institucional-blue text-white shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <div>
+          <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-sm">{item.norma}</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">{item.titulo}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{item.descricao}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-8 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+    <p class="text-xs text-amber-700 dark:text-amber-400">
+      <strong>Nota:</strong> Esta lista não é exaustiva. Outras normas federais, estaduais e municipais podem ser aplicáveis conforme o conteúdo específico do Plano de cada município. Consulte a devolutiva técnica para verificar se há normas adicionais indicadas.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+// Seção 5 — Envio e Anexos
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+---
+
+<section id="envio-anexos" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader number="5" title="Envio e Anexos" accent="purple" subtitle="Procedimento de envio do Plano e documentação obrigatória" />
+
+  <div class="prose max-w-none text-slate-600 dark:text-slate-400 space-y-4 text-sm leading-relaxed mb-8">
+    <p>Após a aprovação pelo CMAS, o Plano Municipal de Providências e seus anexos deverão ser encaminhados à <strong>SUBGSUAS/SEDSODH</strong> para juntada no processo SEI estadual de referência.</p>
+  </div>
+
+  <!-- Anexos Obrigatórios -->
+  <div class="mb-10">
+    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-purple-600 text-white text-sm font-bold">📎</span>
+      Anexos Obrigatórios
+    </h3>
+
+    <div class="space-y-4">
+      <div class="flex items-start gap-4 p-4 bg-gradient-to-br from-purple-50 to-purple-100/40 dark:from-purple-950/40 dark:to-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-purple-600 text-white text-sm font-bold shrink-0">1</span>
+        <div>
+          <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-sm">Plano Municipal de Providências assinado</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Documento completo com todas as seções preenchidas e assinado pelo Gestor Municipal de Assistência Social, Presidente do CMAS e Responsável Técnico.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 p-4 bg-gradient-to-br from-blue-50 to-blue-100/40 dark:from-blue-950/40 dark:to-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-institucional-blue text-white text-sm font-bold shrink-0">2</span>
+        <div>
+          <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-sm">Ata de aprovação pelo CMAS</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cópia da ata da reunião do CMAS em que o Plano foi aprovado, com a lista de presença dos conselheiros.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 p-4 bg-gradient-to-br from-green-50 to-green-100/40 dark:from-green-950/40 dark:to-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-institucional-green text-white text-sm font-bold shrink-0">3</span>
+        <div>
+          <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-sm">Resolução do CMAS que aprova o Plano</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cópia da Resolução emitida pelo CMAS, devidamente assinada pelo Presidente do Conselho.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 p-4 bg-gradient-to-br from-amber-50 to-amber-100/40 dark:from-amber-950/40 dark:to-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold shrink-0">4</span>
+        <div>
+          <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-sm">Comprovação de publicação da Resolução do CMAS</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cópia do Diário Oficial do Município ou outro meio oficial de publicação em que a Resolução foi veiculada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-mail de Envio -->
+  <div class="mb-6">
+    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-institucional-blue text-white text-sm font-bold">📧</span>
+      E-mail de Envio
+    </h3>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+            <td class="p-3 font-semibold text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-700/50 w-1/4">E-mail</td>
+            <td class="p-3 text-slate-600 dark:text-slate-400 font-mono text-xs">coordfinancsgs@sedsdh.rj.gov.br</td>
+          </tr>
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+            <td class="p-3 font-semibold text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-700/50">Assunto</td>
+            <td class="p-3 text-slate-600 dark:text-slate-400 text-xs">Plano Municipal de Providências — [Município] — Processo SEI nº [preencher]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <AlertBox variant="info" title="Procedimento de Envio">
+    <p class="text-sm">Encaminhe todos os documentos em <strong>formato PDF</strong>, preferencialmente em um único e-mail. No corpo da mensagem, informe o nome do município, o número do processo SEI de referência e a lista dos anexos enviados. Mantenha cópia de todos os documentos para os registros do município.</p>
+  </AlertBox>
+
+  <AlertBox variant="warning" title="Atenção">
+    <p class="text-sm">O envio do Plano <strong>sem todos os anexos obrigatórios</strong> poderá resultar na devolução do processo e atraso na análise pela SUBGSUAS/SEDSODH. Confira a lista completa antes de enviar.</p>
+  </AlertBox>
+</section>

@@ -1,0 +1,31 @@
+---
+// Dúvidas Recorrentes sobre o Plano de Providências
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+---
+
+<section id="duvidas-recorrentes" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader title="Dúvidas Recorrentes" accent="amber" subtitle="Perguntas frequentes sobre a elaboração do Plano de Providências" />
+
+  <div class="space-y-3">
+    {[
+      { q: 'O que fazer se o município não tiver fragilidades em um determinado eixo?', a: 'Se a devolutiva técnica não apontou fragilidades em um eixo específico, registre "Não foram identificadas fragilidades neste eixo" e justifique brevemente. Todos os eixos devem ser preenchidos, mesmo que para declarar conformidade.' },
+      { q: 'Posso agrupar várias fragilidades em uma única linha da tabela?', a: 'Não. Cada fragilidade deve ser listada em uma linha separada, com a identificação clara de qual unidade está relacionada. Isso facilita o acompanhamento individualizado de cada providência.' },
+      { q: 'Qual o prazo para envio do Plano após aprovação pelo CMAS?', a: 'O Plano deve ser encaminhado à SUBGSUAS/SEDSODH tão logo seja aprovado pelo CMAS e a Resolução seja publicada. Não há um prazo fixo em dias, mas recomenda-se o envio em até 15 dias após a publicação.' },
+      { q: 'É necessário anexar documentos comprobatórios das ações já realizadas?', a: 'Sim. Se o município já adotou providências antes da elaboração do Plano, pode anexar evidências (fotos, notas fiscais, portarias, etc.) que comprovem a superação da fragilidade.' },
+      { q: 'O que fazer se o CMAS não se reunir a tempo?', a: 'Solicite ao Presidente do CMAS a convocação de uma reunião extraordinária. A aprovação pelo CMAS é etapa obrigatória. Se houver impossibilidade justificada, comunique a SUBGSUAS/SEDSODH para orientação.' },
+      { q: 'O Plano pode ser alterado após a aprovação pelo CMAS?', a: 'Sim. Alterações substanciais devem ser submetidas a nova apreciação do CMAS. Ajustes operacionais podem ser registrados nas atas de acompanhamento periódico.' },
+      { q: 'As metas precisam ter indicadores quantitativos?', a: 'Recomenda-se que sim. Indicadores quantitativos (percentuais, números absolutos, prazos) facilitam a verificação objetiva do cumprimento da meta pela Vigilância Socioassistencial.' },
+      { q: 'O Plano pode ser elaborado por consultoria externa?', a: 'Sim, desde que sob a supervisão e responsabilidade do órgão gestor municipal. O responsável técnico pelo Plano deve ser um profissional do quadro da Assistência Social municipal.' },
+    ].map((item) => (
+      <details class="group border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors list-none">
+          <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 pr-4">{item.q}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-180"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="px-4 pb-4">
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

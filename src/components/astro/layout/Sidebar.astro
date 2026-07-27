@@ -1,0 +1,283 @@
+---
+import { EIXOS, BLOCK_ACCENTS, INTRO_SECTIONS, FINAL_SECTIONS, APPENDIX_SECTIONS } from '@/lib/constants'
+
+const allSectionIds = [
+  'capa', 'expediente', 'sumario',
+  ...INTRO_SECTIONS.filter(s => s.id !== 'capa' && s.id !== 'expediente').map(s => s.id),
+  ...EIXOS.map(e => e.id),
+  ...EIXOS.map(e => e.id + '-planejamento'),
+  ...EIXOS.map(e => e.id + '-cronograma'),
+  ...FINAL_SECTIONS.map(s => s.id),
+  ...APPENDIX_SECTIONS.filter(s => s.id !== 'contra-capa').map(s => s.id),
+  'contra-capa',
+]
+
+// Build section→eixo lookup for inline script
+const sectionEixoMap: Record<string, {
+  eixoId: string
+  eixoTitle: string
+  accentKey: string
+  hex: string
+  label: string
+}> = {}
+
+EIXOS.forEach((eixo) => {
+  const accent = BLOCK_ACCENTS[eixo.accent as keyof typeof BLOCK_ACCENTS]
+  const subIds = [eixo.id, eixo.id + '-planejamento', eixo.id + '-cronograma']
+  subIds.forEach((id) => {
+    sectionEixoMap[id] = {
+      eixoId: eixo.id,
+      eixoTitle: eixo.title,
+      accentKey: eixo.accent,
+      hex: accent.hex,
+      label: accent.label,
+    }
+  })
+})
+
+// Eixo navigation list
+const eixoNavList: Array<{
+  id: string
+  title: string
+  firstSectionId: string
+  lastSectionId: string
+}> = EIXOS.map((e) => ({
+  id: e.id,
+  title: e.title,
+  firstSectionId: e.id,
+  lastSectionId: e.id + '-cronograma',
+}))
+---
+
+<div id="sidebar-root" class="relative">
+  <aside id="sidebar-aside" class="fixed left-0 top-0 h-full w-72 max-md:w-[85vw] z-50 overflow-y-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-2xl border-r border-white/20 dark:border-slate-700/20 transition-transform duration-300 ease-in-out -translate-x-full">
+    <div class="border-b border-slate-200/30 dark:border-slate-700/50 bg-institucional-blue flex items-center justify-between p-4">
+      <h3 class="text-white font-bold text-sm uppercase tracking-wider">Guia de Providências</h3>
+      <button id="sidebar-close-btn" class="text-white/80 hover:text-white flex items-center gap-2" aria-label="Fechar menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <span class="md:hidden text-xs">Fechar</span>
+      </button>
+    </div>
+
+    <!-- Progresso de leitura -->
+    <div class="px-3 pt-3 pb-1">
+      <div class="flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 mb-1">
+        <span>Progresso de leitura</span>
+        <span id="reading-percent" class="font-semibold text-slate-500 dark:text-slate-400">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+        <div id="reading-bar" class="h-full bg-institucional-green rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb-area" class="px-3 pt-2 pb-1.5 border-b border-slate-100 dark:border-slate-700/30 hidden">
+      <div class="flex items-center gap-1.5 mb-1">
+        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] text-[10px] font-bold uppercase tracking-wider bg-institucional-lightBlue text-institucional-blue">
+          <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Você está aqui
+        </span>
+      </div>
+      <div id="breadcrumb-path" class="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 ml-0.5">
+        <span id="bc-eixo-name" class="text-slate-400 dark:text-slate-500 font-semibold">—</span>
+        <svg class="w-3 h-3 text-slate-300 dark:text-slate-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span id="bc-section-name" class="text-slate-700 dark:text-slate-300 font-semibold">—</span>
+      </div>
+    </div>
+
+    <!-- Botões de navegação -->
+    <div class="flex gap-1 px-3 pt-2 pb-1">
+      <button id="prev-btn" class="hidden flex-1 text-[10px] text-slate-500 dark:text-slate-400 hover:text-institucional-blue dark:hover:text-institucional-lightBlue-foreground hover:bg-institucional-lightBlue rounded py-1.5 px-2 transition-colors font-medium">← Anterior</button>
+      <button id="next-btn" class="hidden flex-1 text-[10px] text-slate-500 dark:text-slate-400 hover:text-institucional-blue dark:hover:text-institucional-lightBlue-foreground hover:bg-institucional-lightBlue rounded py-1.5 px-2 transition-colors font-medium text-right">Próximo →</button>
+    </div>
+
+    <nav class="p-3 space-y-0.5">
+      <button data-nav="capa" class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">Capa</button>
+      <button data-nav="expediente" class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">Expediente</button>
+      <button data-nav="sumario" class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">Sumário</button>
+
+      <div class="pt-2 pb-1 px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Introdução</div>
+      {INTRO_SECTIONS.filter(s => s.id !== 'capa' && s.id !== 'expediente' && s.id !== 'sumario').map((s) => (
+        <button data-nav={s.id} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">{s.title}</button>
+      ))}
+
+      {EIXOS.map((eixo) => {
+        const accent = BLOCK_ACCENTS[eixo.accent as keyof typeof BLOCK_ACCENTS]
+        return (
+          <div>
+            <div class={`pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest ${accent?.color || 'text-slate-400'}`}>{eixo.title}</div>
+            <button data-nav={eixo.id} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">A. Identificação da Providência</button>
+            <button data-nav={`${eixo.id}-planejamento`} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">B. Planejamento da Providência</button>
+            <button data-nav={`${eixo.id}-cronograma`} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">C. Cronograma de Execução</button>
+          </div>
+        )
+      })}
+
+      <div class="pt-2 pb-1 px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Finalização</div>
+      {FINAL_SECTIONS.map((s) => (
+        <button data-nav={s.id} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">{s.title}</button>
+      ))}
+
+      <div class="pt-2 pb-1 px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Anexos</div>
+      {APPENDIX_SECTIONS.filter(s => s.id !== 'contra-capa').map((s) => (
+        <button data-nav={s.id} class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">{s.title}</button>
+      ))}
+      <button data-nav="contra-capa" class="block w-full text-left px-3 py-2 rounded font-medium transition-all duration-200 text-xs text-slate-600 dark:text-slate-400 hover:bg-institucional-lightBlue dark:hover:bg-slate-700 hover:text-institucional-blue dark:hover:text-slate-200">Contra-Capa</button>
+    </nav>
+  </aside>
+
+  <button id="sidebar-open-btn" class="fixed top-3 left-3 z-30 md:top-1/2 md:-translate-y-1/2 md:left-0 bg-institucional-blue text-white rounded-lg md:rounded-r-lg md:rounded-l-none py-2 px-2.5 shadow-lg hover:bg-blue-800 transition-all duration-200 flex items-center justify-center gap-1.5 text-xs font-medium" aria-label="Abrir navegação">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span class="hidden md:hidden">Menu</span>
+  </button>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden" />
+
+  <div id="sidebar-bottom-bar" class="fixed bottom-4 left-4 w-64 h-1 bg-slate-200 dark:bg-slate-700 z-50 rounded-full overflow-hidden shadow-sm hidden">
+    <div id="scroll-progress-bar" class="h-full bg-institucional-green transition-all duration-150 ease-linear rounded-full" style="width: 0%"></div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ allSectionIds, sectionEixoMap, eixoNav: eixoNavList }}>
+(function() {
+  var activeId = ''
+  var ids = allSectionIds
+  var eixoMap = sectionEixoMap
+
+  var aside = document.getElementById('sidebar-aside')
+  var overlay = document.getElementById('sidebar-overlay')
+  var openBtn = document.getElementById('sidebar-open-btn')
+  var closeBtn = document.getElementById('sidebar-close-btn')
+  var navBtns = document.querySelectorAll('[data-nav]')
+  var readingPercent = document.getElementById('reading-percent')
+  var readingBar = document.getElementById('reading-bar')
+  var prevBtn = document.getElementById('prev-btn')
+  var nextBtn = document.getElementById('next-btn')
+  var bottomBar = document.getElementById('sidebar-bottom-bar')
+  var scrollBar = document.getElementById('scroll-progress-bar')
+  var breadcrumbArea = document.getElementById('breadcrumb-area')
+  var bcEixo = document.getElementById('bc-eixo-name')
+  var bcSection = document.getElementById('bc-section-name')
+
+  function scrollTo(id) {
+    aside.classList.remove('translate-x-0')
+    aside.classList.add('-translate-x-full')
+    overlay.classList.add('hidden')
+    openBtn.classList.remove('hidden')
+    bottomBar.classList.add('hidden')
+    var el = document.getElementById(id)
+    if (!el) return
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  function openSidebar() {
+    aside.classList.remove('-translate-x-full')
+    aside.classList.add('translate-x-0')
+    overlay.classList.remove('hidden')
+    openBtn.classList.add('hidden')
+    bottomBar.classList.remove('hidden')
+  }
+
+  function closeSidebar() {
+    aside.classList.remove('translate-x-0')
+    aside.classList.add('-translate-x-full')
+    overlay.classList.add('hidden')
+    openBtn.classList.remove('hidden')
+    bottomBar.classList.add('hidden')
+  }
+
+  openBtn.addEventListener('click', openSidebar)
+  closeBtn.addEventListener('click', closeSidebar)
+  overlay.addEventListener('click', closeSidebar)
+
+  navBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      scrollTo(btn.getAttribute('data-nav'))
+    })
+  })
+
+  function getEixoData(sectionId) {
+    return eixoMap[sectionId] || null
+  }
+
+  function updateActiveNav(sectionId) {
+    var eixo = getEixoData(sectionId)
+    navBtns.forEach(function(b) {
+      var id = b.getAttribute('data-nav')
+      b.classList.remove('bg-institucional-blue', 'text-white', 'shadow-md', 'rounded-r')
+      b.style.removeProperty('background-color')
+      b.style.removeProperty('color')
+      b.style.removeProperty('border-left')
+      b.style.removeProperty('padding-left')
+      b.style.removeProperty('border-radius')
+      b.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:bg-institucional-lightBlue', 'dark:hover:bg-slate-700', 'hover:text-institucional-blue', 'dark:hover:text-slate-200', 'rounded')
+
+      if (id === sectionId) {
+        if (eixo) {
+          b.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:bg-institucional-lightBlue', 'dark:hover:bg-slate-700', 'hover:text-institucional-blue', 'dark:hover:text-slate-200', 'rounded')
+          b.classList.add('rounded-r')
+          b.style.backgroundColor = eixo.hex + '18'
+          b.style.color = eixo.hex
+          b.style.borderLeft = '2px solid ' + eixo.hex
+          b.style.paddingLeft = 'calc(0.75rem - 2px)'
+          b.style.borderRadius = '0 0.25rem 0.25rem 0'
+        } else {
+          b.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:bg-institucional-lightBlue', 'dark:hover:bg-slate-700', 'hover:text-institucional-blue', 'dark:hover:text-slate-200', 'rounded')
+          b.classList.add('bg-institucional-blue', 'text-white', 'shadow-md', 'rounded')
+        }
+      }
+    })
+  }
+
+  function updateBreadcrumb(sectionId) {
+    var eixo = getEixoData(sectionId)
+    if (eixo) {
+      breadcrumbArea.classList.remove('hidden')
+      var sectionBtn = document.querySelector('[data-nav="' + sectionId + '"]')
+      var sectionTitle = sectionBtn ? sectionBtn.textContent.trim() : sectionId
+      bcEixo.textContent = eixo.eixoTitle
+      bcEixo.style.color = eixo.hex
+      bcSection.textContent = sectionTitle
+    } else {
+      breadcrumbArea.classList.add('hidden')
+    }
+  }
+
+  function updateProgressColor(sectionId) {
+    var eixo = getEixoData(sectionId)
+    if (eixo) {
+      readingBar.style.backgroundColor = eixo.hex
+    } else {
+      readingBar.style.backgroundColor = ''
+    }
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        activeId = entry.target.id
+        var idx = ids.indexOf(activeId)
+        var pct = Math.round((idx / ids.length) * 100)
+        readingPercent.textContent = pct + '%'
+        readingBar.style.width = pct + '%'
+        if (idx > 0) { prevBtn.classList.remove('hidden'); prevBtn.onclick = function() { scrollTo(ids[idx - 1]) } } else { prevBtn.classList.add('hidden') }
+        if (idx < ids.length - 1) { nextBtn.classList.remove('hidden'); nextBtn.onclick = function() { scrollTo(ids[idx + 1]) } } else { nextBtn.classList.add('hidden') }
+        updateActiveNav(activeId)
+        updateBreadcrumb(activeId)
+        updateProgressColor(activeId)
+      }
+    })
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 })
+
+  ids.forEach(function(id) {
+    var el = document.getElementById(id)
+    if (el) observer.observe(el)
+  })
+
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight
+    var progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0
+    if (scrollBar) scrollBar.style.width = (progress * 100) + '%'
+  }, { passive: true })
+})()
+</script>

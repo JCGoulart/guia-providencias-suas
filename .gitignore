@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.codegraph
+.omo/run-continuation/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.omo/
+.reasonix/
+reasonix.toml
+temp-p40-65.txt
+*.docx

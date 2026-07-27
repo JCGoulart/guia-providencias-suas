@@ -1,0 +1,69 @@
+---
+// Contra-Capa do Guia do Plano de Providências do SUAS
+import { ORGAO, CONTATOS } from '@/data/team'
+---
+
+<section id="contra-capa" class="animate-scale bg-white dark:bg-slate-800 shadow-xl rounded-2xl overflow-hidden print:shadow-none print:rounded-none">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid meet"><title>Contra-Capa — Guia do Plano de Providências do SUAS</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#004b87"/>
+      <stop offset="100%" stop-color="#003863"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#009b3a"/>
+      <stop offset="100%" stop-color="#00c853"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1600" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1200" height="20" fill="url(#accent)"/>
+
+  <g transform="translate(600, 240)">
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#009b3a" stroke-width="3" opacity="0.6"/>
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#009b3a" stroke-width="2" opacity="0.8"/>
+
+    <g transform="translate(0, -4)">
+      <!-- Document with checkmark -->
+      <rect x="-35" y="-42" width="70" height="84" rx="5" fill="#009b3a" opacity="0.9"/>
+      <rect x="-35" y="-42" width="70" height="16" rx="5" fill="#00c853" opacity="0.9"/>
+      <rect x="-35" y="-34" width="70" height="10" fill="#00c853" opacity="0.9"/>
+      <rect x="-20" y="-14" width="40" height="3" rx="1.5" fill="#ffffff" opacity="0.9"/>
+      <rect x="-20" y="-4" width="40" height="3" rx="1.5" fill="#ffffff" opacity="0.6"/>
+      <rect x="-20" y="6" width="28" height="3" rx="1.5" fill="#ffffff" opacity="0.6"/>
+      <!-- Checkmark -->
+      <circle cx="18" cy="22" r="10" fill="#00c853" stroke="#ffffff" stroke-width="2"/>
+      <path d="M 14 22 l 3 3 l 6 -6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <image x="500" y="530" href="/assets/images/logo_vigilancia_coovig.svg" width="200" height="200" />
+
+  <g transform="translate(600, 450)" text-anchor="middle">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="36" font-weight="800" fill="#ffffff">Plano de Providências</text>
+    <text x="0" y="50" font-family="Inter, sans-serif" font-size="20" font-weight="500" fill="#a8c8e8">SUAS / Rio de Janeiro</text>
+  </g>
+
+  <g transform="translate(600, 780)" text-anchor="middle">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="2">COORDENAÇÃO ESTADUAL DE</text>
+    <text x="0" y="36" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="2">VIGILÂNCIA SOCIOASSISTENCIAL</text>
+    <text x="0" y="72" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#009b3a" letter-spacing="1">SUBGSUAS / SEDSODH</text>
+  </g>
+
+  <g transform="translate(600, 1140)" text-anchor="middle">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#009b3a" letter-spacing="3">CONTATO</text>
+    {CONTATOS.map((c, i) => (
+      <text x="0" y={36 + i * 24} font-family="Inter, sans-serif" font-size="12" font-weight="400" fill="#a8c8e8">{c.email} ({c.label})</text>
+    ))}
+  </g>
+
+  <g transform="translate(80, 1520)">
+    <rect x="0" y="0" width="1040" height="60" fill="none"/>
+    <text x="40" y="40" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#ffffff">SEDSODH</text>
+    <text x="40" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="#a8c8e8">{ORGAO}</text>
+    <text x="1000" y="40" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#a8c8e8" text-anchor="end">GOVERNO DO ESTADO</text>
+    <text x="1000" y="68" font-family="Inter, sans-serif" font-size="12" font-weight="400" fill="#7fa5c8" text-anchor="end">DO RIO DE JANEIRO</text>
+  </g>
+</svg>
+</section>

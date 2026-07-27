@@ -1,0 +1,76 @@
+---
+// Seção 6 — Assinaturas
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+---
+
+<section id="assinaturas" class="animate-fade-in bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-8 md:p-12 print:shadow-none print:rounded-none print:break-before-page">
+  <SectionHeader number="6" title="Assinaturas" accent="slate" subtitle="Responsáveis pela validação do Plano Municipal de Providências" />
+
+  <div class="prose max-w-none text-slate-600 dark:text-slate-400 space-y-4 text-sm leading-relaxed mb-8">
+    <p>O Plano Municipal de Providências deve ser assinado por três responsáveis, que atestam a veracidade das informações e o compromisso com a execução das providências planejadas.</p>
+  </div>
+
+  <!-- Tabela de Assinaturas -->
+  <div class="mb-10">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+        <thead>
+          <tr class="bg-institucional-blue text-white">
+            <th class="text-left p-3 font-semibold rounded-tl-lg">Responsável</th>
+            <th class="text-left p-3 font-semibold rounded-tr-lg">Assinatura</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+            <td class="p-4 font-semibold text-slate-700 dark:text-slate-300">
+              <span class="block text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Assinatura 1</span>
+              Gestor(a) Municipal de Assistência Social
+            </td>
+            <td class="p-4 text-slate-600 dark:text-slate-400">
+              Nome: [preencher]<br/>
+              Cargo: [preencher]<br/>
+              Assinatura: _______________________________
+            </td>
+          </tr>
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+            <td class="p-4 font-semibold text-slate-700 dark:text-slate-300">
+              <span class="block text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Assinatura 2</span>
+              Presidente do CMAS
+            </td>
+            <td class="p-4 text-slate-600 dark:text-slate-400">
+              Nome: [preencher]<br/>
+              Assinatura: __________________________________
+            </td>
+          </tr>
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50">
+            <td class="p-4 font-semibold text-slate-700 dark:text-slate-300 rounded-bl-lg">
+              <span class="block text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Assinatura 3</span>
+              Responsável técnico pelo Plano
+            </td>
+            <td class="p-4 text-slate-600 dark:text-slate-400 rounded-br-lg">
+              Nome: [preencher]<br/>
+              Cargo/Função: [preencher]<br/>
+              Assinatura: ________________________
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Data e Local -->
+  <div class="bg-gradient-to-br from-slate-50 to-slate-100/60 dark:from-slate-800/40 dark:to-slate-700/20 border border-slate-200 dark:border-slate-700 rounded-xl p-6 text-center">
+    <p class="text-sm text-slate-600 dark:text-slate-400 italic">
+      [Município], ____ de ____________________ de 2026.
+    </p>
+  </div>
+
+  <AlertBox variant="info" title="Orientações para Assinatura">
+    <p class="text-sm">As três assinaturas são <strong>obrigatórias</strong> e devem ser colhidas preferencialmente na mesma data ou em datas próximas. O local (município) e a data devem ser preenchidos antes da coleta das assinaturas.</p>
+  </AlertBox>
+
+  <AlertBox variant="warning" title="Importante">
+    <p class="text-sm">A assinatura do <strong>Presidente do CMAS</strong> pressupõe que a Resolução de aprovação já foi emitida. Portanto, a data de assinatura deve ser <strong>posterior à data da reunião de aprovação</strong> pelo Conselho.</p>
+  </AlertBox>
+</section>
